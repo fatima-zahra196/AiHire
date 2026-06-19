@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body
+  class="m-0 p-0 bg-cover bg-center bg-fixed"
+  style="background-image: url('{% static "images/sun.jpg" %}');"
+>
+  <!-- En-tête transparent avec logos et titre -->
+  <header class="h-screen flex items-center justify-center bg-transparent">
+  <h1 class="text-white text-5xl font-bold">Join Our Team</h1>
+  </header>
+
+
+  <!-- Contenu (job_list) qui défile naturellement -->
+  <main class="container mx-auto px-4 py-12 bg-transparent">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

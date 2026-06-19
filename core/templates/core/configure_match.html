@@ -1,0 +1,109 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Configurer le tri IA pour {{ offer.title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4">⚙️ Paramètres de présélection – {{ offer.title }}</h2>
+
+  <form method="post" action="{% url 'configure_match_settings' offer.id %}" class="card p-4 shadow" style="max-width: 600px;">
+    {% csrf_token %}
+
+    <!-- Seuil & limites inchangés… -->
+    <div class="mb-3">
+      <label for="threshold" class="form-label">Seuil minimum (phase 1)</label>
+      <input type="number" step="0.01" min="0" max="1" name="threshold" id="threshold"
+             class="form-control" value="{{ settings.threshold|default:0.5 }}" required>
+      <div class="form-text">Exemple : 0.5 = 50 %</div>
+    </div>
+    <div class="mb-3">
+  <label for="exp_threshold" class="form-label">
+    Années d’expérience minimum (phase 1)
+  </label>
+  <select
+    name="exp_threshold"
+    id="exp_threshold"
+    class="form-select"
+  >
+    {% for code, label in offer.EXPERIENCE_CHOICES %}
+      <option
+        value="{{ code }}"
+        {% if settings.exp_threshold|default:offer.min_experience_years == code %}selected{% endif %}
+      >
+        {{ label }}
+      </option>
+    {% endfor %}
+  </select>
+  <div class="form-text">
+    Choisissez la tranche d’expérience minimum requise pour le filtre initial
+  </div>
+</div>
+
+    <div class="mb-3">
+      <label for="phase1_limit" class="form-label">Nombre max de candidats (phase 1)</label>
+      <input type="number" min="1" name="phase1_limit" id="phase1_limit"
+             class="form-control" value="{{ settings.phase1_limit|default:50 }}" required>
+    </div>
+    <div class="mb-3">
+      <label for="phase2_limit" class="form-label">Nombre max de CV à analyser (phase 2)</label>
+      <input type="number" min="1" name="phase2_limit" id="phase2_limit"
+             class="form-control" value="{{ settings.phase2_limit|default:20 }}" required>
+    </div>
+
+    <!-- Le nouveau tableau Mot-clé / Poids -->
+    <div class="mb-3">
+      <label class="form-label">Mots-clés prioritaires</label>
+      <table class="table table-bordered" id="keywords-table">
+        <thead>
+          <tr>
+            <th style="width: 70%">Mot-clé</th>
+            <th style="width: 25%">Poids</th>
+            <th style="width: 5%"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for kw, weight in settings.priority_keywords.items %}
+          <tr>
+            <td><input type="text" name="kw"       class="form-control" value="{{ kw }}"></td>
+            <td><input type="number" step="0.1" name="weight" class="form-control" value="{{ weight }}"></td>
+            <td><button type="button" class="btn btn-sm btn-outline-danger btn-remove">&times;</button></td>
+          </tr>
+          {% empty %}
+          <!-- une ligne vide par défaut -->
+          <tr>
+            <td><input type="text" name="kw"       class="form-control"></td>
+            <td><input type="number" step="0.1" name="weight" class="form-control" value="1"></td>
+            <td><button type="button" class="btn btn-sm btn-outline-danger btn-remove">&times;</button></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <button type="button" id="add-row" class="btn btn-sm btn-secondary">
+        ➕ Ajouter un mot-clé
+      </button>
+      <div class="form-text">Laissez “Poids” à 1 pour une importance normale.</div>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">💾 Enregistrer et lancer le tri</button>
+  </form>
+</div>
+
+<!-- Un tout petit script pour ajouter/supprimer des lignes -->
+<script>
+document.getElementById('add-row').addEventListener('click', () => {
+  const tbody = document.querySelector('#keywords-table tbody');
+  const row = document.createElement('tr');
+  row.innerHTML = `
+    <td><input type="text" name="kw" class="form-control"></td>
+    <td><input type="number" step="0.1" name="weight" class="form-control" value="1"></td>
+    <td><button type="button" class="btn btn-sm btn-outline-danger btn-remove">&times;</button></td>
+  `;
+  tbody.appendChild(row);
+});
+document.querySelector('#keywords-table').addEventListener('click', e => {
+  if (e.target.matches('.btn-remove')) {
+    e.target.closest('tr').remove();
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,144 @@
+{# templates/apply.html #}
+{% extends 'core/base3.html' %}
+{% load form_filters %}
+{% load widget_tweaks %}
+
+
+{% block title %}Candidature{% endblock %}
+
+{# Désactive le wrapper par défaut #}
+{% block content_wrapper_start %}{% endblock %}
+{% block content_wrapper_end %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="mx-auto w-full md:max-w-3xl lg:max-w-4xl px-4">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h3 class="card-title mb-4 text-center text-[#3D264C]">
+          📄 Formulaire de Candidature
+        </h3>
+
+        {% if form.errors %}
+          <div class="alert alert-danger">
+            <ul>
+              {% for field in form %}
+                {% for error in field.errors %}
+                  <li><strong>{{ field.label }} :</strong> {{ error }}</li>
+                {% endfor %}
+              {% endfor %}
+              {% for err in form.non_field_errors %}
+                <li>{{ err }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        <form
+          method="post"
+          enctype="multipart/form-data"
+          action="{% url 'submit_application' job.id %}"
+          class="card p-4 shadow bg-[#0F5298]"
+        >
+          {% csrf_token %}
+          <input type="hidden" name="job" value="{{ job.id }}">
+
+          <div class="mb-3">
+            <label
+              class="form-label text-white"
+              for="{{ form.full_name.id_for_label }}"
+            >
+              Nom complet
+            </label>
+            {{ form.full_name|add_class:"form-control" }}
+          </div>
+
+          <div class="mb-3">
+            <label
+              class="form-label text-white"
+              for="{{ form.email.id_for_label }}"
+            >
+              Email
+            </label>
+            {{ form.email|add_class:"form-control" }}
+          </div>
+
+          <div class="mb-3">
+            <label
+              class="form-label text-white"
+              for="{{ form.phone.id_for_label }}"
+            >
+              Téléphone
+            </label>
+            {{ form.phone|add_class:"form-control" }}
+          </div>
+          <div class="mb-3">
+            <label
+              class="form-label text-white"
+              for="{{ form.experience.id_for_label }}"
+            >
+              Expérience professionnelle
+            </label>
+            {{ form.experience|add_class:"form-control" }}
+          </div>
+
+
+          <div class="mb-3">
+            <label
+              class="form-label text-white"
+              for="{{ form.years_experience.id_for_label }}"
+            >
+              Vos années d’expérience
+            </label>
+            {{ form.years_experience|add_class:"form-select bg-white text-black"}}
+               
+            
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label text-white" for="{{ form.education.id_for_label }}">
+              Formation & diplômes
+            </label>
+            {{ form.education }}
+          </div>
+
+
+          <div class="mb-3">
+            <label
+              class="form-label text-white"
+              for="{{ form.skills.id_for_label }}"
+            >
+              Compétences
+            </label>
+            {{ form.skills|add_class:"form-control" }}
+          </div>
+
+          <div class="mb-3">
+            <label
+              class="form-label text-white"
+              for="{{ form.cover_letter.id_for_label }}"
+            >
+              Lettre de motivation (facultatif)
+            </label>
+            {{ form.cover_letter|add_class:"form-control" }}
+          </div>
+
+          <div class="mb-3">
+            <label
+              class="form-label text-white"
+              for="{{ form.resume.id_for_label }}"
+            >
+              Déposer votre CV
+            </label>
+            {{ form.resume|add_class:"form-control" }}
+          </div>
+
+          <button type="submit" class="btn btn-primary mt-3 bg-[#3C99DC]">
+            📨 Envoyer la candidature
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

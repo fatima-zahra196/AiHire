@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %}</title>
+  <!-- Tailwind + DaisyUI -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@2.51.5/dist/full.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: { extend: {} },
+      plugins: [require('daisyui')],
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-cover bg-center relative" style="background-image: url('{% static 'images/login.png' %}');">
+  <!-- Overlay flou semi-transparent -->
+  <div class="absolute inset-0 bg-black bg-opacity-40 backdrop-blur-sm"></div>
+
+  <!-- Header : logos aux extrémités, AiHire plus grand, ACWA un peu plus petit -->
+  <header class="absolute top-0 inset-x-0 z-10 flex justify-between items-center px-8 pt-8">
+    <div>
+      <img src="{% static 'images/logo.png' %}" alt="Logo AiHire" class="h-32 w-auto" />
+    </div>
+    <div>
+      <img src="{% static 'images/acwapower.png' %}" alt="ACWA Power" class="h-14 w-auto" />
+    </div>
+  </header>
+
+  <!-- Contenu principal centré -->
+  <main class="relative z-10 flex items-center justify-center p-4" style="min-height: calc(150vh - 10rem);">
+    <div class="w-full max-w-md">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</body>
+</html>

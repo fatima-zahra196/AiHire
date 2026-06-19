@@ -1,0 +1,11 @@
+{% extends 'core/base3.html' %}
+
+{% block title %}Candidature envoyée{% endblock %}
+
+{% block content %}
+<div class="text-center mt-5">
+  <h2 class="text-success mb-3">✅ Merci pour votre candidature !</h2>
+  <p>Nous avons bien reçu votre dossier. Si votre profil correspond, un recruteur vous contactera.</p>
+  <a href="{% url 'job_list' %}" class="btn btn-outline-primary mt-3">⬅️ Retour aux offres</a>
+</div>
+{% endblock %}

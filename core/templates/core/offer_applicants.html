@@ -1,0 +1,60 @@
+
+{% extends 'core/base.html' %}
+
+
+{% block title %}
+Candidats pour {{ offer.title }}
+{% endblock %}
+
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4">📄 Candidats pour : {{ offer.title }}</h2>
+
+  {% if applicants %}
+    <div class="d-flex justify-content-end mb-3">
+      {# Espace réservé pour futurs boutons d’action (export, filtre, etc.) #}
+    </div>
+
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Expérience</th>
+          <th>Formation</th>
+          <th>Compétences</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for applicant in applicants %}
+        <tr>
+          <td>{{ applicant.full_name }}</td>
+          <div >
+              <td class="single-line">{{ applicant.experience }}</td>
+          </div>
+          <div >
+              <td class="single-line">{{ applicant.education }}</td>
+          </div>
+          <div >
+              <td class="single-line">{{ applicant.skills }}</td>
+          </div>
+          
+          <td>
+            <a href="{% url 'applicant_profile' applicant.id %}"
+               class="btn btn-outline-primary btn-sm">
+              Voir Profil
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  {% else %}
+    <div class="alert alert-warning">
+      Aucun candidat n’a encore postulé à cette offre.
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

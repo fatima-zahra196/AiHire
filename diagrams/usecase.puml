@@ -1,0 +1,29 @@
+@startuml
+actor Recruteur
+actor Candidat
+
+package AiHire {
+  usecase "Poster une offre" as UC1
+  usecase "Modifier offre"    as UC2
+  usecase "Supprimer offre"   as UC3
+  usecase "Voir candidatures" as UC4
+  usecase "Configurer tri IA" as UC5
+  usecase "Lancer tri phase 1" as UC6
+  usecase "Lancer tri phase 2" as UC7
+  usecase "Voir les offres"   as UC8
+  usecase "Postuler à une offre" as UC9
+  usecase "Consulter son profil" as UC10
+}
+
+Recruteur --> UC1
+Recruteur --> UC2
+Recruteur --> UC3
+Recruteur --> UC4
+Recruteur --> UC5
+Recruteur --> UC6
+Recruteur --> UC7
+
+Candidat --> UC8
+Candidat --> UC9
+Candidat --> UC10
+@enduml

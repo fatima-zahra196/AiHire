@@ -1,0 +1,41 @@
+{% extends 'core/base.html' %}
+{% load form_filters %}
+
+{% block title %}Modifier l'Offre{% endblock %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 700px;">
+    <a href="{% url 'my_offers' %}" class="btn btn-outline-secondary mb-3">← Retour à mes offres</a>
+
+    <h2 class="mb-4">✏️ Modifier l'offre : {{ offer.title }}</h2>
+
+    <form method="post" class="card p-4 shadow">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Titre du poste</label>
+            {{ form.title|add_class:"form-control" }}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            {{ form.description|add_class:"form-control" }}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Lieu</label>
+            {{ form.location|add_class:"form-control" }}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Département</label>
+            {{ form.department|add_class:"form-control" }}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Compétences & exigences</label>
+            {{ form.requirements|add_class:"form-control" }}
+          </div>
+        <button type="submit" class="btn btn-primary mt-3">💾 Enregistrer les modifications</button>
+    </form>
+</div>
+{% endblock %}
